@@ -46,6 +46,10 @@ IP Widget 是一个 Android 桌面小组件，用于查看当前网络连接信�
 - 移除了原版中的捐赠、评分、分享、反馈、帮助翻译、其他应用、源码入口和 Legal 分组等界面入口。
 - 保留原有的 Wi-Fi 属性、IP 地址、公网 IP、IP 归属地、ISP、ASN 等功能。
 
+## 下载
+
+可以从 [GitHub Releases](https://github.com/jinxiansheng007/IP-Widget/releases) 下载已构建的 APK。
+
 ## 构建
 
 ### 要求
