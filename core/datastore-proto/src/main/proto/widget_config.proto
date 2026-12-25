@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+option java_package = "com.w2sv.datastore";
+option java_multiple_files = true;
+
+message WidgetConfigProto {
+    map<int32, WifiPropertyConfigProto> properties = 1;
+    repeated int32 order = 2;
+    WidgetAppearanceProto appearance = 3;
+    WidgetRefreshingProto refreshing = 4;
+    // Utility map key 3 (GoToWidgetSettingsButton) is retired and must not be reused.
+    // Protobuf reserved declarations cannot reserve individual map keys.
+    map<int32, bool> utilities = 5;
+    map<string, AccessPointNameProto> access_point_names = 6;
+}
+
+message AccessPointNameProto {
+    string name = 1;
+    optional string ssid = 2;
+}
+
+/*
+ * =========================
+ * Property Config
+ * =========================
+ */
+message WifiPropertyConfigProto {
+    bool is_enabled = 1;
+    map<int32, bool> settings = 2;
+}
+
+/*
+ * =========================
+ * Appearance
+ * =========================
+ */
+message WidgetAppearanceProto {
+    WidgetColoringProto coloring = 1;
+    float background_opacity = 2;
+    FontSizeProto font_size = 3;
+    AlignmentProto property_value_alignment = 4;
+}
+
+message WidgetColoringProto {
+    Preset preset = 1;
+    Custom custom = 2;
+    bool use_custom = 3;
+
+    message Preset {
+        Theme theme = 1;
+        bool useDynamicColors = 2;
+
+        enum Theme {
+            LIGHT = 0;
+            SYSTEM_DEFAULT = 1;
+            DARK = 2;
+        }
+    }
+
+    message Custom {
+        sint32 background = 1;
+        sint32 primary = 2;
+        sint32 secondary = 3;
+    }
+}
+
+enum FontSizeProto {
+    VERY_SMALL = 0;
+    SMALL = 1;
+    MEDIUM = 2;
+    LARGE = 3;
+    VERY_LARGE = 4;
+}
+
+enum AlignmentProto {
+    LEFT = 0;
+    RIGHT = 1;
+}
+
+/*
+ * =========================
+ * Refreshing
+ * =========================
+ */
+message WidgetRefreshingProto {
+    bool refresh_periodically = 1;
+    reserved 2;
+    reserved "refresh_on_low_battery";
+    int64 refresh_interval_minutes = 3;
+}

@@ -1,0 +1,5 @@
+- Assign custom names to Wi-Fi access points in the BSSID settings to distinguish them even if they share an SSID.
+- Overhauled widget configuration with Material 3 Expressive components, animated expandable settings, connected button groups, refined color pickers and improved accessibility.
+- Simplified IP version selection.
+- Fixed list jumping when reordering properties and incorrect refresh interval formatting.
+- Contribute translations via dedicated navigation drawer action.

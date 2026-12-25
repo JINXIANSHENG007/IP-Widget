@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><!--https://developer.android.com/develop/ui/views/appwidgets#AppWidgetProviderInfo-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:configure="com.w2sv.wifiwidget.ui.WidgetConfigActivity"
+    android:description="@string/widget_description"
+    android:initialLayout="@layout/loading"
+    android:minWidth="@dimen/min_width"
+    android:minHeight="@dimen/min_height"
+    android:minResizeWidth="@dimen/min_resize_width"
+    android:minResizeHeight="@dimen/min_resize_height"
+    android:previewImage="@drawable/widget_preview_fallback"
+    android:targetCellWidth="3"
+    android:targetCellHeight="2"
+    android:resizeMode="vertical|horizontal"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable|configuration_optional"
+    tools:targetApi="31" /><!--Default size: 3x2; Resizing down to 2x1 and up to full-screen possible-->

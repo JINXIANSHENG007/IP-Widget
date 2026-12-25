@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:name=".Application"
+        android:allowBackup="true"
+        android:localeConfig="@xml/locales_config"
+        android:appCategory="productivity"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/logo"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/logo_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.App.SplashScreen"
+        tools:targetApi="tiramisu">
+
+        <!-- Remove the default WorkManager initializer to prevent double initialization.
+             Required as the Application implements Configuration.Provider
+             (used for HiltWorkerFactory). -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            tools:node="remove" />
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.WidgetPinActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- Keep widget-launched settings separate from the app task so Back returns to the
+             launcher without discarding an existing MainActivity session. -->
+        <activity
+            android:name=".ui.WidgetConfigActivity"
+            android:autoRemoveFromRecents="true"
+            android:exported="true"
+            android:taskAffinity="${applicationId}.widgetconfig"
+            android:theme="@style/Theme.App.SplashScreen">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- A temporary recovery task must leave MainActivity and unsaved widget edits untouched.
+             Retain history while Android Settings is open; remove the task on explicit dismissal. -->
+        <activity
+            android:name=".ui.LocationAccessActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.locationaccess"
+            android:theme="@style/Theme.App.SplashScreen" />
+
+    </application>
+</manifest>
